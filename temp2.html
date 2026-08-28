@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IAIS India — Modern Website Concepts</title>
+<meta name="description" content="Modern website concept prototype for Integrity & Advanced Inspection Solutions India Pvt. Ltd." />
+<style>
+  :root{
+    --bg:#071019;--bg2:#0c1824;--panel:#0d1b28;--panel2:#122435;--text:#f6fbff;--muted:#9eb0bf;
+    --line:rgba(255,255,255,.10);--accent:#00e5ff;--accent2:#ff6b2c;--accentSoft:rgba(0,229,255,.12);
+    --shadow:0 28px 80px rgba(0,0,0,.38);--radius:24px;--max:1240px;
+    --hero-image:url('https://iaisindia.com/wp-content/themes/ndt-pwht/images/background/bg1.jpg');
+  }
+  html[data-theme="signal"]{
+    --bg:#050706;--bg2:#0b0f0d;--panel:#0d1210;--panel2:#121a16;--text:#f4fff8;--muted:#a0b5aa;
+    --line:rgba(187,255,0,.14);--accent:#baff00;--accent2:#00f0ff;--accentSoft:rgba(186,255,0,.10);--shadow:0 30px 90px rgba(0,0,0,.55);
+  }
+  html[data-theme="light"]{
+    --bg:#eef3f6;--bg2:#f8fbfc;--panel:#ffffff;--panel2:#edf3f5;--text:#0c1b25;--muted:#59707e;
+    --line:rgba(12,27,37,.11);--accent:#006bff;--accent2:#ff5a1f;--accentSoft:rgba(0,107,255,.08);--shadow:0 24px 70px rgba(24,52,68,.14);
+  }
+  html[data-theme="command"]{
+    --bg:#101115;--bg2:#17191e;--panel:#191c22;--panel2:#22262e;--text:#faf7ef;--muted:#aaa89f;
+    --line:rgba(255,196,78,.14);--accent:#ffc44e;--accent2:#ff4b3e;--accentSoft:rgba(255,196,78,.10);--shadow:0 28px 90px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(circle at 15% 10%,var(--accentSoft),transparent 28%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55;transition:background .35s,color .35s}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(calc(100% - 40px),var(--max));margin:auto}
+  .topbar{border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--bg) 85%,transparent)}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:20px;padding:9px 0;flex-wrap:wrap}
+  .topbar b{color:var(--text);font-weight:650}
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+  .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:max-content}
+  .mark{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--accentSoft),transparent)}
+  .mark:before,.mark:after{content:"";position:absolute;border:2px solid var(--accent);border-radius:50%}
+  .mark:before{width:24px;height:24px}.mark:after{width:10px;height:10px;box-shadow:0 0 24px var(--accent)}
+  .brand strong{font-size:18px;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.17em;margin-top:1px}
+  nav{display:flex;gap:24px;font-size:13px;color:var(--muted)}nav a:hover{color:var(--text)}
+  .cta{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:var(--accent);color:#061017;font-weight:800;font-size:12px;border:0;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent) inset}
+  html[data-theme="light"] .cta{color:white}html[data-theme="command"] .cta{color:#241700}
+  .hero{position:relative;min-height:740px;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero-media{position:absolute;inset:0;background-image:linear-gradient(90deg,var(--bg) 5%,color-mix(in srgb,var(--bg) 82%,transparent) 48%,color-mix(in srgb,var(--bg) 35%,transparent)),var(--hero-image);background-size:cover;background-position:center;filter:saturate(.9) contrast(1.05)}
+  html[data-theme="light"] .hero-media{background-image:linear-gradient(90deg,rgba(238,243,246,.97) 5%,rgba(238,243,246,.78) 48%,rgba(238,243,246,.25)),var(--hero-image);filter:saturate(.75) contrast(.98)}
+  .gridfx{position:absolute;inset:0;opacity:.36;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;mask-image:linear-gradient(to right,#000,transparent 78%)}
+  .hero .wrap{position:relative;z-index:2;padding:115px 0 70px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.20em;font-weight:800}
+  .eyebrow:before{content:"";width:34px;height:1px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  h1{font-size:clamp(52px,7vw,96px);line-height:.92;letter-spacing:-.055em;max-width:900px;margin:26px 0 26px}
+  h1 span{color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--text) 45%,transparent)}
+  .hero-copy{max-width:650px;color:var(--muted);font-size:18px}
+  .hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}.ghost{padding:12px 16px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;background:color-mix(in srgb,var(--panel) 60%,transparent)}
+  .proofrow{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:72px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--line);max-width:1000px}
+  .proof{background:color-mix(in srgb,var(--bg) 78%,transparent);padding:20px}.proof b{font-size:27px;display:block;letter-spacing:-.03em}.proof small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.10em}
+  .switcher{position:fixed;right:18px;bottom:18px;z-index:80;width:min(330px,calc(100vw - 36px));padding:12px;border-radius:18px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(20px)}
+  .switcher .label{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin:0 4px 8px}
+  .themes{display:grid;grid-template-columns:1fr 1fr;gap:7px}.themes button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px;border-radius:11px;font-size:10px;font-weight:750}.themes button.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;color:var(--accent)}
+  section{padding:92px 0;border-bottom:1px solid var(--line)}
+  .section-head{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;margin-bottom:42px}.kicker{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:800}.section-head h2{font-size:clamp(34px,4vw,58px);line-height:1;letter-spacing:-.045em;margin:12px 0 0}.section-head p{color:var(--muted);margin:0;max-width:580px}
+  .cred{display:flex;gap:10px;flex-wrap:wrap}.badge{padding:10px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:11px;font-weight:750;color:var(--muted)}.badge strong{color:var(--text)}
+  .solution-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{position:relative;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 96%,transparent),color-mix(in srgb,var(--panel2) 82%,transparent));min-height:190px;overflow:hidden;transition:.25s transform,.25s border-color}.card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}.card:after{content:"";position:absolute;width:120px;height:120px;right:-55px;bottom:-55px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--accent) 3%,transparent),0 0 0 38px color-mix(in srgb,var(--accent) 2%,transparent)}
+  .num{font-size:10px;color:var(--accent);font-weight:900;letter-spacing:.18em}.card h3{font-size:20px;line-height:1.1;margin:28px 0 12px;max-width:220px}.card p{font-size:12px;color:var(--muted);max-width:240px;margin:0}.card.major{grid-column:span 2;min-height:260px}.card.major h3{font-size:32px;max-width:440px}.card.major p{font-size:14px;max-width:500px}
+  .capabilities{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}.feature{border:1px solid var(--line);border-radius:32px;overflow:hidden;background:var(--panel)}.feature-media{min-height:380px;background-size:cover;background-position:center;position:relative}.feature-media.drone{background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.76)),url('https://iaisindia.com/wp-content/themes/ndt-pwht/images/about/about7.jpg')}.feature-media.marine{background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.74)),url('https://iaisindia.com/wp-content/themes/ndt-pwht/images/about/about8.jpg')}.feature-content{padding:28px}.feature-content h3{font-size:30px;margin:0 0 10px;letter-spacing:-.03em}.feature-content p{color:var(--muted);margin:0}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.chip{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:7px 9px;color:var(--muted)}
+  .stack{display:grid;gap:20px}.mini{padding:26px;border:1px solid var(--line);border-radius:28px;background:var(--panel);position:relative;overflow:hidden}.mini h3{font-size:24px;margin:0 0 8px}.mini p{color:var(--muted);font-size:13px;margin:0}.mini .big{position:absolute;right:18px;top:-8px;font-size:74px;font-weight:950;color:color-mix(in srgb,var(--accent) 8%,transparent);letter-spacing:-.08em}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.project{padding:24px;border:1px solid var(--line);border-radius:24px;background:var(--panel);min-height:210px;display:flex;flex-direction:column;justify-content:space-between}.project .client{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.13em;font-weight:850}.project h3{font-size:20px;line-height:1.18;margin:12px 0}.project p{font-size:12px;color:var(--muted);margin:0}.project .tag{margin-top:22px;font-size:10px;color:var(--muted)}
+  .industries{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.industry{padding:22px 18px;border-top:1px solid var(--accent);background:linear-gradient(180deg,var(--accentSoft),transparent);min-height:150px}.industry b{font-size:18px;display:block;margin-bottom:10px}.industry span{font-size:11px;color:var(--muted)}
+  .cta-band{padding:44px;border:1px solid var(--line);border-radius:34px;background:radial-gradient(circle at 90% 50%,var(--accentSoft),transparent 32%),var(--panel);display:grid;grid-template-columns:1.5fr .5fr;gap:30px;align-items:center}.cta-band h2{font-size:46px;line-height:1;margin:0 0 12px;letter-spacing:-.04em}.cta-band p{color:var(--muted);margin:0;max-width:650px}.cta-band .contact{justify-self:end;text-align:right}.cta-band .contact b{font-size:20px;display:block}.cta-band .contact span{font-size:12px;color:var(--muted)}
+  footer{padding:48px 0 110px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.foot b{color:var(--text)}
+  .marquee{overflow:hidden;border-block:1px solid var(--line);white-space:nowrap;background:var(--panel)}.marquee div{display:inline-block;padding:14px 0;animation:scroll 26s linear infinite;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}.marquee span{margin:0 28px;color:var(--text)}@keyframes scroll{to{transform:translateX(-50%)}}
+  @media(max-width:980px){nav{display:none}.proofrow{grid-template-columns:repeat(2,1fr)}.proof:last-child{grid-column:span 2}.solution-grid{grid-template-columns:repeat(2,1fr)}.capabilities{grid-template-columns:1fr}.projects{grid-template-columns:repeat(2,1fr)}.industries{grid-template-columns:repeat(2,1fr)}.section-head{grid-template-columns:1fr;gap:18px}.cta-band{grid-template-columns:1fr}.cta-band .contact{justify-self:start;text-align:left}}
+  @media(max-width:640px){.wrap{width:min(calc(100% - 24px),var(--max))}.topbar{display:none}.nav{height:66px}.brand small{display:none}.cta{padding:10px 12px}.hero{min-height:690px}.hero .wrap{padding-top:92px}.hero-copy{font-size:15px}.proofrow{margin-top:42px}.proof{padding:16px}.proof b{font-size:22px}.solution-grid,.projects,.industries{grid-template-columns:1fr}.card.major{grid-column:auto}.feature-media{min-height:300px}.cta-band{padding:28px}.cta-band h2{font-size:36px}.switcher{position:static;width:auto;margin:0 12px 12px}footer{padding-bottom:40px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>24-hour industrial inspection support</b> · India & overseas deployment</span><span>+91 93841 27579 · i@iaisindia.com · Chennai, India</span></div></div>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><span class="mark"></span><span><strong>IAIS INDIA</strong><small>Integrity & Advanced Inspection Solutions</small></span></a>
+  <nav><a href="#solutions">Solutions</a><a href="#capabilities">Capabilities</a><a href="#projects">Projects</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+  <a class="cta" href="#contact">Request Inspection ↗</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-media"></div><div class="gridfx"></div>
+  <div class="wrap">
+    <div class="eyebrow">NDT · PWHT · Drone · Marine · Rope Access</div>
+    <h1>Inspect deeper.<br><span>Decide faster.</span><br>Operate safer.</h1>
+    <p class="hero-copy">IAIS India delivers metallurgical testing, conventional and advanced NDT, post-weld heat treatment, marine & offshore surveys, drone inspection, rope access and asset integrity services for critical industries in India and abroad.</p>
+    <div class="hero-actions"><a class="cta" href="#solutions">Explore Solutions ↘</a><a class="ghost" href="#projects">View Project Record</a></div>
+    <div class="proofrow">
+      <div class="proof"><b>12+</b><small>Years Experience</small></div>
+      <div class="proof"><b>3,777</b><small>Completed Projects</small></div>
+      <div class="proof"><b>875</b><small>Worldwide Clients</small></div>
+      <div class="proof"><b>641</b><small>Employees</small></div>
+      <div class="proof"><b>100+</b><small>Class-approved Technicians</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div>
+<span>ISO 9001</span><span>ISO 45001</span><span>ISO 14001</span><span>IRS</span><span>ABS</span><span>DNV</span><span>Lloyd's</span><span>IBR</span><span>ClassNK</span><span>BV</span><span>RINA</span>
+<span>ISO 9001</span><span>ISO 45001</span><span>ISO 14001</span><span>IRS</span><span>ABS</span><span>DNV</span><span>Lloyd's</span><span>IBR</span><span>ClassNK</span><span>BV</span><span>RINA</span>
+</div></div>
+
+<section id="credentials"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">Global recognition</div><h2>Credentials before claims.</h2></div><p>IAIS inspection services are supported by major class approvals and ISO management certifications. The redesign makes those trust signals visible early, instead of hiding them deep in the site.</p></div>
+  <div class="cred">
+    <span class="badge"><strong>IBR</strong> · NDT & PWHT</span><span class="badge"><strong>IRS</strong> · NDT / UTM / RIT / TTCA</span><span class="badge"><strong>DNV</strong> · Approved</span><span class="badge"><strong>ABS</strong> · Approved</span><span class="badge"><strong>BV</strong> · Approved</span><span class="badge"><strong>Lloyd's</strong> · UTM / RIT</span><span class="badge"><strong>ClassNK</strong> · Approved</span><span class="badge"><strong>RINA</strong> · RIT / Ultrasonic Tightness</span>
+  </div>
+</div></section>
+
+<section id="solutions"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">Inspection ecosystem</div><h2>One partner across the asset lifecycle.</h2></div><p>The current IAIS site contains a very broad service portfolio. This concept groups it into clear, buyer-friendly families while preserving the complete service depth.</p></div>
+  <div class="solution-grid">
+    <article class="card major"><span class="num">01 / CORE</span><h3>Advanced NDT & Integrity Diagnostics</h3><p>PAUT, TOFD, high-temperature UT/PAUT, LRUT/SRUT, corrosion mapping, IRIS, ECT, NFT, RFT, PEC, 3D MFL tank floor scanning, digital/computed/profile radiography and more.</p></article>
+    <article class="card major"><span class="num">02 / CORE</span><h3>Conventional NDT & Quality Verification</h3><p>UT thickness and flaw detection, radiography, MPI, LPI/DPI, visual inspection, PMI, hardness testing, coating thickness, thermography, borescope/RVI and welding qualification inspection.</p></article>
+    <article class="card"><span class="num">03</span><h3>Marine & Offshore Inspection</h3><p>UTM/UTG, hull surveys, rigs, FPSO/FSO/MODU, voyage and docking support.</p></article>
+    <article class="card"><span class="num">04</span><h3>Indoor Drone Inspection</h3><p>Confined spaces, tanks, cargo holds, furnaces, chimneys and hard-to-access assets.</p></article>
+    <article class="card"><span class="num">05</span><h3>Outdoor Drone Survey</h3><p>Power lines, wind turbines, industrial plants, infrastructure and aerial data capture.</p></article>
+    <article class="card"><span class="num">06</span><h3>Rope Access</h3><p>Inspection and maintenance at height using trained, professionally certified rope-access teams.</p></article>
+    <article class="card"><span class="num">07</span><h3>PWHT & Heat Treatment</h3><p>Piping, pressure vessels, structural steel, portable and permanent furnace applications.</p></article>
+    <article class="card"><span class="num">08</span><h3>Pipeline Integrity</h3><p>In-service inspection, wall-loss screening, corrosion assessment and pipeline NDT.</p></article>
+    <article class="card"><span class="num">09</span><h3>Tube Inspection</h3><p>Condenser and exchanger tube assessment using ECT, IRIS, RFT, NFT and related methods.</p></article>
+    <article class="card"><span class="num">10</span><h3>Oil & Gas / Petrochemical</h3><p>Shutdown, turnaround, refinery, pressure-equipment and integrity inspection support.</p></article>
+    <article class="card"><span class="num">11</span><h3>Tank Inspection & Calibration</h3><p>Tank floor, shell, integrity, ship-tank calibration and related survey services.</p></article>
+    <article class="card"><span class="num">12</span><h3>Third Party / API Inspection</h3><p>Independent inspection, QA/QC, vendor surveillance and API-focused integrity services.</p></article>
+    <article class="card"><span class="num">13</span><h3>Underwater Inspection</h3><p>Marine and underwater inspection and maintenance support for critical assets.</p></article>
+    <article class="card"><span class="num">14</span><h3>Wind Turbine Inspection</h3><p>Blade, tower and hard-to-access wind energy inspection and maintenance solutions.</p></article>
+    <article class="card"><span class="num">15</span><h3>Aerospace Inspection</h3><p>Specialized NDT and inspection workflows for aerospace quality and integrity needs.</p></article>
+    <article class="card"><span class="num">16</span><h3>Boiler Inspection</h3><p>Tube-thickness, weld, shell and in-service condition assessment for boiler systems.</p></article>
+    <article class="card"><span class="num">17</span><h3>Metallurgical Services</h3><p>Material testing, evaluation and metallurgical support for industrial quality assurance.</p></article>
+    <article class="card"><span class="num">18</span><h3>Condition Monitoring</h3><p>Asset-health programs designed to detect deterioration before operational failure.</p></article>
+    <article class="card"><span class="num">19</span><h3>Calibration Services</h3><p>Equipment and measurement-system calibration support for inspection reliability.</p></article>
+    <article class="card"><span class="num">20</span><h3>NDT Equipment Rental</h3><p>Specialist NDT equipment rental and overseas support for project and training needs.</p></article>
+    <article class="card"><span class="num">21</span><h3>Shutdown & Turnaround</h3><p>Rapid-deployment inspection manpower and equipment for high-intensity outage windows.</p></article>
+    <article class="card"><span class="num">22</span><h3>Civil / Lifting / Proficiency</h3><p>Civil inspection & maintenance, lifting gear inspection and proficiency assessment services.</p></article>
+  </div>
+</div></section>
+
+<section id="capabilities"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">High-access capability</div><h2>Inspection without the usual access limits.</h2></div><p>Two of IAIS India's strongest differentiators are remote inspection technology and deployable marine/offshore teams. This section gives them flagship treatment.</p></div>
+  <div class="capabilities">
+    <article class="feature"><div class="feature-media drone"></div><div class="feature-content"><h3>Drone inspection for confined and elevated assets.</h3><p>Use indoor and outdoor drone systems to reduce scaffolding, improve coverage and collect visual or thermal data from tanks, cargo holds, pipelines, furnaces, chimneys, wind turbines, power infrastructure and industrial plants.</p><div class="chips"><span class="chip">Indoor RIT</span><span class="chip">Thermal Imaging</span><span class="chip">Close-up Survey</span><span class="chip">Aerial Data</span><span class="chip">Confined Space</span></div></div></article>
+    <div class="stack">
+      <article class="mini"><span class="big">100+</span><div class="kicker">Marine & offshore</div><h3>Class-approved survey teams, ready to travel.</h3><p>Seamen-book and visa-ready technicians support voyage, docking, rig, FPSO, FSO, MODU, platform and well-head inspection requirements on short notice.</p></article>
+      <article class="mini"><span class="big">RA</span><div class="kicker">Rope access</div><h3>Reach the inspection point, not the scaffolding budget.</h3><p>Rope-access inspection and maintenance teams provide a controlled method for working at height where conventional access is slow or disruptive.</p></article>
+      <article class="mini"><span class="big">PWHT</span><div class="kicker">Heat treatment</div><h3>Controlled heating for critical welded components.</h3><p>PWHT for piping, pressure vessels and structural steel, including portable and permanent furnace applications.</p></article>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div><div class="kicker">Industry coverage</div><h2>Built for high-consequence operations.</h2></div><p>The visual language changes by concept, but the commercial message stays focused: IAIS supports sectors where missed defects, downtime and access constraints carry real operational cost.</p></div>
+  <div class="industries">
+    <div class="industry"><b>Marine & Offshore</b><span>Ships, rigs, FPSO/FSO, MODUs, platforms and offshore structures.</span></div>
+    <div class="industry"><b>Oil & Gas</b><span>Refineries, pipelines, tanks, pressure equipment and shutdown inspection.</span></div>
+    <div class="industry"><b>Power</b><span>Boilers, turbines, condensers, heaters and power-plant integrity programs.</span></div>
+    <div class="industry"><b>Aerospace & Wind</b><span>Advanced inspection for specialized components, towers and blades.</span></div>
+    <div class="industry"><b>Heavy Engineering</b><span>Fabrication, steel, infrastructure, manufacturing and quality verification.</span></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">Evidence at scale</div><h2>Project proof, not stock promises.</h2></div><p>Instead of long thank-you paragraphs, the redesigned project system turns awarded work into scannable proof: client, scope, method and plant context.</p></div>
+  <div class="projects">
+    <article class="project"><div><div class="client">Indian Oil · Mathura Refinery</div><h3>Ultrasonic thickness gauging of flare header using rope access.</h3><p>Combined NDT and access capability for refinery piping integrity.</p></div><div class="tag">UTG · Rope Access · Refinery</div></article>
+    <article class="project"><div><div class="client">RCF · Thal Unit</div><h3>NDT services during scheduled plant shutdown.</h3><p>Multi-method inspection support delivered within a critical outage window.</p></div><div class="tag">Shutdown · NDT · Fertilizer</div></article>
+    <article class="project"><div><div class="client">SAIL · Rourkela Steel Plant</div><h3>Ultrasonic thickness testing of overhead gas and utility pipelines.</h3><p>Wall-thickness assessment across plant utility infrastructure.</p></div><div class="tag">UTT · Pipeline · Steel</div></article>
+    <article class="project"><div><div class="client">NTPC · Korba</div><h3>Eddy current testing of condenser tubes during overhauling.</h3><p>Tube integrity inspection supporting thermal-power overhaul activity.</p></div><div class="tag">ECT · Condenser · Power</div></article>
+    <article class="project"><div><div class="client">CPCL · Manali Refinery</div><h3>PMI and advanced NDT inspection program for refinery equipment.</h3><p>Long-duration inspection support for equipment reliability and material verification.</p></div><div class="tag">PMI · NDT · Refinery</div></article>
+    <article class="project"><div><div class="client">MRPL · Mangalore</div><h3>NDT services during refinery shutdown.</h3><p>Inspection resources deployed for maintenance and safety-critical shutdown work.</p></div><div class="tag">Shutdown · NDT · Petrochemical</div></article>
+    <article class="project"><div><div class="client">BHEL · Trichy</div><h3>PAUT equipment rental support for WRI training programs.</h3><p>Specialist phased-array equipment supplied for technical training use.</p></div><div class="tag">PAUT · Rental · Training</div></article>
+    <article class="project"><div><div class="client">Adani Power</div><h3>Drone inspection of coal bunker liners during outage.</h3><p>Remote visual inspection used to reduce access complexity in confined plant assets.</p></div><div class="tag">Drone · RIT · Power</div></article>
+    <article class="project"><div><div class="client">HPCL · Visakh Refinery</div><h3>EMAT ultrasonic thickness gauging of equipment and piping.</h3><p>Advanced ultrasonic screening for refinery asset integrity.</p></div><div class="tag">EMAT · UTG · Refinery</div></article>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="cta-band"><div><div class="kicker">For solutions</div><h2>Tell us what needs inspecting.</h2><p>Metallurgical testing, NDT, PWHT, drone, rope-access, marine and integrity teams are available for Indian and overseas requirements.</p></div><div class="contact"><a class="cta" href="tel:+919384127579">Call +91 93841 27579</a><b style="margin-top:18px">i@iaisindia.com</b><span>Benny Surya Innovation Center, Poonamallee, Nazarathpettai, Chennai 600123</span></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot"><div><b>IAIS India</b><br>Integrity & Advanced Inspection Solutions India Pvt. Ltd.</div><div>Concept prototype · Content reorganized from the existing IAIS India website.</div><div>WhatsApp: +91 90436 60755</div></div></footer>
+
+<div class="switcher" aria-label="Theme concepts">
+  <div class="label"><span>Choose concept</span><span id="themeName">01 · Midnight Precision</span></div>
+  <div class="themes">
+    <button data-theme="midnight" class="active">01 Midnight Precision</button>
+    <button data-theme="signal">02 Signal Grid</button>
+    <button data-theme="light">03 Industrial Light</button>
+    <button data-theme="command">04 Mission Control</button>
+  </div>
+</div>
+<script>
+const names={midnight:'01 · Midnight Precision',signal:'02 · Signal Grid',light:'03 · Industrial Light',command:'04 · Mission Control'};
+document.querySelectorAll('.themes button').forEach(btn=>btn.addEventListener('click',()=>{
+  document.documentElement.dataset.theme=btn.dataset.theme;
+  document.querySelectorAll('.themes button').forEach(b=>b.classList.toggle('active',b===btn));
+  document.getElementById('themeName').textContent=names[btn.dataset.theme];
+}));
+</script>
+</body></html>

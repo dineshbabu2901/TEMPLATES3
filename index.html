@@ -1,0 +1,205 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website Templates</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+        }
+
+        /* Template Selection */
+        .template-menu {
+            width: 100%;
+            padding: 20px;
+            background: #ffffff;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+        }
+
+        .template-menu h2 {
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .template-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .template-btn {
+            border: none;
+            padding: 12px 25px;
+            background: #004F71;
+            color: #ffffff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .template-btn:hover {
+            background: #003b54;
+        }
+
+        .template-btn.active {
+            background: #111111;
+        }
+
+        /* Template Container */
+        .template {
+            display: none;
+            width: 100%;
+            height: calc(100vh - 120px);
+            background: #ffffff;
+        }
+
+        .template.active {
+            display: block;
+        }
+
+        /* Template iframe */
+        .template iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+
+            .template-menu {
+                padding: 15px;
+            }
+
+            .template-menu h2 {
+                font-size: 20px;
+            }
+
+            .template-buttons {
+                gap: 8px;
+            }
+
+            .template-btn {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+
+            .template {
+                height: calc(100vh - 140px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TEMPLATE MENU -->
+    <div class="template-menu">
+
+        <h2>Select Template</h2>
+
+        <div class="template-buttons">
+
+            <button
+                class="template-btn active"
+                onclick="showTemplate(1)">
+                Template 1
+            </button>
+
+            <button
+                class="template-btn"
+                onclick="showTemplate(2)">
+                Template 2
+            </button>
+
+            <button
+                class="template-btn"
+                onclick="showTemplate(3)">
+                Template 3
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- TEMPLATE 1 -->
+    <section id="template1" class="template active">
+
+        <iframe
+            src="./temp1.html"
+            title="Template 1">
+        </iframe>
+
+    </section>
+
+
+    <!-- TEMPLATE 2 -->
+    <section id="template2" class="template">
+
+        <iframe
+            src="./temp2.html"
+            title="Template 2">
+        </iframe>
+
+    </section>
+
+
+    <!-- TEMPLATE 3 -->
+    <section id="template3" class="template">
+
+        <iframe
+            src="./temp3.html"
+            title="Template 3">
+        </iframe>
+
+    </section>
+
+
+    <script>
+
+        function showTemplate(number) {
+
+            /* Hide all templates */
+            document.querySelectorAll(".template").forEach(function(template) {
+                template.classList.remove("active");
+            });
+
+            /* Remove active button */
+            document.querySelectorAll(".template-btn").forEach(function(button) {
+                button.classList.remove("active");
+            });
+
+            /* Show selected template */
+            document
+                .getElementById("template" + number)
+                .classList.add("active");
+
+            /* Activate selected button */
+            document
+                .querySelectorAll(".template-btn")[number - 1]
+                .classList.add("active");
+        }
+
+    </script>
+
+</body>
+</html>
+```
